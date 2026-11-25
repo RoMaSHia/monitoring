@@ -1,0 +1,34 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+
+# Rust build output
+target/
+stellarhub/stellarhub_core.dll
+stellarhub/libstellarhub_core.so
+
+# build output (packaging/build.ps1)
+build/
+dist/
+.buildenv/
+*.spec
+!packaging/StellarHub.spec
+
+# one-request translation bundles (stellarhub/i18n.py build_bundles; the build and every source start make them)
+stellarhub/ui/i18n/_bundle/
+
+# editores y sistema
+.vscode/
+.idea/
+Thumbs.db
+desktop.ini
+
+# datos locales
+*.log
+
+# release signing key (tools/release_sign.py keeps it outside the repo; this is a safety net)
+.stellarhub-release/
+*.key

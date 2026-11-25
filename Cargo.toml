@@ -1,0 +1,22 @@
+[package]
+name = "stellarhub-core"
+version = "2.1.1"
+edition = "2021"
+description = "Нативное высокопроизводительное ядро StellarHub на Rust (криптография, NTFS MFT, бенчмарки, сканер дисков)"
+license = "GPL-3.0-or-later"
+
+[lib]
+name = "stellarhub_core"
+crate-type = ["cdylib", "rlib"]
+path = "src/lib.rs"
+
+[[bin]]
+name = "StellarHub-Rust"
+path = "src/main.rs"
+
+[profile.release]
+opt-level = 3
+lto = "fat"
+codegen-units = 1
+panic = "abort"
+strip = true
