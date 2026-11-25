@@ -9,7 +9,9 @@ use std::sync::{Condvar, Mutex};
 use std::thread;
 use std::time::Instant;
 
+#[cfg(windows)]
 const FA_REPARSE_POINT: u32 = 0x400;
+#[cfg(windows)]
 const FA_CLOUD: u32 = 0x1000 | 0x400000;
 
 #[derive(Debug, Clone, Eq, PartialEq)]
@@ -55,7 +57,7 @@ pub fn classify_type(name: &str, ext: &str) -> &'static str {
         return "system";
     }
     match ext {
-        "mp4" | "mkv" | "avi" | "mov" | "wmv" | "webm" | "flv" | "m4v" | "ts" => "video",
+        "mp4" | "mkv" | "avi" | "mov" | "wmv" | "webm" | "flv" | "m4v" => "video",
         "mp3" | "wav" | "flac" | "ogg" | "aac" | "m4a" | "wma" | "opus" | "aiff" => "audio",
         "jpg" | "jpeg" | "png" | "psd" | "gif" | "webp" | "bmp" | "tif" | "tiff" | "heic"
         | "raw" | "cr2" | "nef" | "svg" | "ico" => "image",

@@ -16,7 +16,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
   build:
@@ -89,8 +89,25 @@ jobs:
             dist/StellarHub-Setup-*.exe.sha256
             dist/StellarHub-Portable-*.zip
             dist/StellarHub-Portable-*.zip.sha256
+            build/dist/StellarHub/StellarHub-Rust.exe
           if-no-files-found: error
           retention-days: 30
+
+      - name: Publish GitHub Release
+        if: github.event_name == 'push' && (startsWith(github.ref, 'refs/tags/v') || github.ref == 'refs/heads/main')
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ startsWith(github.ref, 'refs/tags/v') && github.ref_name || 'v2.1.1' }}
+          name: StellarHub ${{ startsWith(github.ref, 'refs/tags/v') && github.ref_name || 'v2.1.1' }} (RU + Rust Core)
+          make_latest: true
+          generate_release_notes: true
+          files: |
+            dist/StellarHub-Setup-*.exe
+            dist/StellarHub-Setup-*.exe.sha256
+            dist/StellarHub-Portable-*.zip
+            dist/StellarHub-Portable-*.zip.sha256
+            build/dist/StellarHub/StellarHub-Rust.exe
+            StellarHub-Setup.exe
 
       - name: Sign (SignPath Foundation)
         if: env.SIGNPATH_API_TOKEN != '' && startsWith(github.ref, 'refs/tags/v')

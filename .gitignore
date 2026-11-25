@@ -7,7 +7,6 @@ venv/
 
 # Rust build output
 target/
-stellarhub/stellarhub_core.dll
 stellarhub/libstellarhub_core.so
 
 # build output (packaging/build.ps1)

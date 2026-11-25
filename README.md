@@ -6,6 +6,16 @@
 
 ---
 
+## Скачать и установить для Windows (`.exe`)
+
+- **[Скачать `StellarHub-Setup.exe` (прямая ссылка из репозитория)](https://github.com/RoMaSHia/monitoring/raw/main/StellarHub-Setup.exe)** — готовый 64-битный Windows-установщик/лаунчер на Rust. Запустите файл: он автоматически скачает актуальный оффлайн-установщик из GitHub Releases (или развернёт программу в `%LOCALAPPDATA%\Programs\StellarHub`, установит зависимости и создаст ярлыки на Рабочем столе и в меню «Пуск»).
+- **[Страница релизов (Releases) — полный оффлайн-установщик `StellarHub-Setup-2.1.1.exe` и Portable `.zip`](https://github.com/RoMaSHia/monitoring/releases)** — здесь GitHub Actions автоматически публикует готовый автономный установщик Inno Setup (не требующий установленного Python на ПК) и портативный архив.
+- **[Скачать `StellarHub-Rust.exe`](https://github.com/RoMaSHia/monitoring/raw/main/StellarHub-Rust.exe)** — нативный Rust-лаунчер и CLI-инструмент (`--bench`, `--scan`, `--ping`, `--info`).
+
+> **Важно:** В папку `stellarhub/` уже включена скомпилированная 64-битная библиотека **`stellarhub_core.dll`**, поэтому нативное ускорение на Rust работает сразу после скачивания без необходимости компиляции на вашем ПК.
+
+---
+
 ## Что было проверено и улучшено
 
 ### 1. Полный аудит безопасности и ошибок ([AUDIT_RU.md](AUDIT_RU.md))

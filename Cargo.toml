@@ -14,6 +14,10 @@ path = "src/lib.rs"
 name = "StellarHub-Rust"
 path = "src/main.rs"
 
+[[bin]]
+name = "StellarHub-Setup"
+path = "src/main.rs"
+
 [profile.release]
 opt-level = 3
 lto = "fat"

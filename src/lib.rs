@@ -246,12 +246,12 @@ mod tests {
         );
         let h512 = crypto::sha512(b"abc");
         assert_eq!(
-            &h512[..8],
+            &h512[..12],
             hex_decode("ddaf35a193617abacc417349").as_slice()
         );
         let b2 = crypto::blake2b_512(b"");
         assert_eq!(
-            &b2[..8],
+            &b2[..12],
             hex_decode("786a02f742015903c6c6fd85").as_slice()
         );
     }
